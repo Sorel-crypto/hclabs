@@ -1,0 +1,15 @@
+export async function inventario(files,JSZip,pdfjs,emit=()=>{}){
+ const r={tipos:{},paginas:0,pdfLeidos:0,pdfPendientes:0,errores:[],archivos:0,bytesDeclarados:0,contenedoresRaiz:0};let last=0;
+ const error=(archivo,e)=>r.errores.push({archivo,error:String(e.message||e)});
+ async function visit(name,ext,size,load,depth){
+  r.archivos++;r.tipos[ext]=(r.tipos[ext]||0)+1;r.bytesDeclarados+=size;
+  if(r.archivos>100000||r.bytesDeclarados>8*1024**3)throw Error('Límite global excedido');
+  if(Date.now()-last>150){emit(r);last=Date.now()}
+  if(!['zip','pdf'].includes(ext))return;
+  if(ext==='pdf'&&!pdfjs){r.pdfPendientes++;return;}
+  try{if(size>512*1024**2)throw Error('Entrada mayor a 512 MiB');if(ext==='zip'&&depth>=8)throw Error('Profundidad máxima ZIP');const bytes=await load();if(bytes.length>512*1024**2)throw Error('Entrada demasiado grande');if(ext==='zip')await walk(bytes,name+'!/',depth+1);else{let task=pdfjs.getDocument({data:bytes,isEvalSupported:false,stopAtErrors:true});try{const doc=await task.promise;r.paginas+=doc.numPages;r.pdfLeidos++;}finally{await task.destroy();}}}catch(e){if(String(e.message).includes('Límite global'))throw e;error(name,e);if(ext==='pdf')r.pdfPendientes++;}
+ }
+ const extension=n=>n.split('/').pop().match(/\.([^./]+)$/)?.[1].toLowerCase()||'sin extensión';
+ async function walk(bytes,prefix,depth){const zip=await JSZip.loadAsync(bytes);for(const entry of Object.values(zip.files)){if(entry.dir)continue;await visit(prefix+(entry.unsafeOriginalName||entry.name),extension(entry.name),entry._data.uncompressedSize??0,()=>entry.async('uint8array'),depth);}}
+ for(const f of files){if(extension(f.name)==='zip'){r.contenedoresRaiz++;try{if(f.size>1024**3)throw Error('ZIP mayor a 1 GiB');await walk(await f.arrayBuffer(),f.name+'!/',0)}catch(e){if(String(e.message).includes('Límite global'))throw e;error(f.name,e)}}else await visit(f.name,extension(f.name),f.size,async()=>new Uint8Array(await f.arrayBuffer()),0)}emit(r);return r;
+}
