@@ -1,7 +1,1 @@
-HC Labs V0.3 — clasificación textual independiente.
-Subir index.html, motor.mjs, worker.mjs, clasificador.mjs y jszip.min.js al repositorio hclabs. No subir documentos del cliente.
-Abrir GitHub Pages y recargar. Cargar ZIP original. Descargar JSON al finalizar.
-PDF.js se carga desde CDN. Los archivos se procesan localmente. Sin OCR ni Excel todavía.
-Prueba de referencia: clasificador JavaScript sobre texto extraído con PyMuPDF: 528 páginas relevantes, 508 PDF relevantes, 136 sin texto, 8 revisión, 1206 CFDI y 1409 otros excluidos. Falta comprobar extracción PDF.js en navegador.
-
-V0.4.10: OCR opt-in interno mediante opciones de inventario; sin proveedor real ni selector UI. Pruebas unitarias simuladas. CDN no accesible en entorno de pruebas. No publicar.
+HC Labs V0.4.17 — prueba de integración. Publicar todos los archivos de este ZIP en el mismo repositorio. No contiene datos de clientes. OCR por lotes opcional; resultados preliminares, sin deduplicación de operaciones ni histórico.
