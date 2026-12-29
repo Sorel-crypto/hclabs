@@ -1,0 +1,2 @@
+export async function sha256(bytes){if(!globalThis.crypto?.subtle)throw Error('SHA-256 requiere contexto seguro');return Array.from(new Uint8Array(await globalThis.crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('');}
+export function registrarIdentidad(map,hash,ruta,size){let item=map.get(hash);if(!item){item={sha256:hash,bytes:size,rutas:[]};map.set(hash,item);}if(!item.rutas.includes(ruta))item.rutas.push(ruta);return item;}

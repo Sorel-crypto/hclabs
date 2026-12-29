@@ -1,0 +1,193 @@
+{
+  "Resumen": {
+    "headers": [
+      "Indicador",
+      "Resultado"
+    ],
+    "referenceRows": null,
+    "formulas": {
+      "B4": "COUNTA('Conciliación'!T2:T215)",
+      "B5": "COUNT('Conciliación'!F2:F215)",
+      "B6": "B4-B5",
+      "B7": "IFERROR(B5/B4,0)",
+      "B8": "COUNTIF('Conciliación'!R2:R215,\"Conciliado\")",
+      "B9": "B4-B8",
+      "B10": "COUNTA(Quick!A2:A41)"
+    },
+    "manualColumns": [],
+    "indicators": [
+      {
+        "cell": "A4",
+        "label": "Operaciones"
+      },
+      {
+        "cell": "A5",
+        "label": "Con fecha de cobro reportada"
+      },
+      {
+        "cell": "A6",
+        "label": "Sin fecha de cobro localizada"
+      },
+      {
+        "cell": "A7",
+        "label": "Avance rastreo histórico"
+      },
+      {
+        "cell": "A8",
+        "label": "Conciliadas manualmente"
+      },
+      {
+        "cell": "A9",
+        "label": "Pendientes de revisión"
+      },
+      {
+        "cell": "A10",
+        "label": "Movimientos Quick"
+      },
+      {
+        "cell": "A13",
+        "label": "1. Conciliación: filtra por empresa, cliente o estatus. Captura únicamente en verde."
+      },
+      {
+        "cell": "A14",
+        "label": "2. Diferencia = importe bancario aplicado menos saldo PDF. Usa importes con signo compatible."
+      },
+      {
+        "cell": "A15",
+        "label": "3. No dupliques anticipos ni depósitos agrupados: revisa Quick antes de aplicar importes."
+      },
+      {
+        "cell": "A16",
+        "label": "4. Detalle: consulta conceptos mediante el folio operativo."
+      },
+      {
+        "cell": "A17",
+        "label": "5. Aclaraciones: registra solicitudes, respuestas y resolución; los redondeos son informativos."
+      },
+      {
+        "cell": "A18",
+        "label": "6. Fecha de cobro histórica no equivale a conciliación bancaria. Moneda Quick no verificada."
+      },
+      {
+        "cell": "A19",
+        "label": "7. Fuente: checkpoint V0.3.17. Referencias enriquecidas; importes originales conservados."
+      },
+      {
+        "cell": "A20",
+        "label": "8. Las celdas azules/grises son de consulta o cálculo; no modificar."
+      },
+      {
+        "cell": "A21",
+        "label": "9. Rastreo histórico: distingue liquidación en parcialidades; días hasta último cobro reportado."
+      }
+    ]
+  },
+  "Conciliación": {
+    "headers": [
+      "Empresa",
+      "Cliente",
+      "Referencia",
+      "Factura",
+      "Emisión histórica",
+      "Cobro reportado",
+      "Días",
+      "GXS / servicios PDF",
+      "Factura GLS PDF",
+      "Honorarios PDF",
+      "Documentación PDF",
+      "Total cliente PDF",
+      "Depósito PDF",
+      "Saldo PDF",
+      "Fecha banco",
+      "Importe banco aplicado",
+      "Diferencia vs saldo PDF",
+      "Estatus",
+      "Observaciones",
+      "Folio operativo",
+      "Rastreo histórico",
+      "Formato",
+      "Fecha relación PDF",
+      "Origen PDF",
+      "Origen histórico"
+    ],
+    "referenceRows": 214,
+    "formulas": {
+      "Q2": "IF(OR(P2=\"\",N2=\"\"),\"\",ROUND(P2-N2,2))"
+    },
+    "manualColumns": [
+      "O",
+      "P",
+      "R",
+      "S"
+    ]
+  },
+  "Detalle": {
+    "headers": [
+      "Empresa",
+      "Referencia",
+      "Folio operativo",
+      "Concepto",
+      "Proveedor",
+      "Factura / referencia",
+      "Importe",
+      "Página"
+    ],
+    "referenceRows": 737,
+    "formulas": {},
+    "manualColumns": []
+  },
+  "Quick": {
+    "headers": [
+      "Folio movimiento",
+      "Fecha reportada",
+      "Fecha original / alternativas",
+      "Referencias",
+      "Importe reportado",
+      "Tipo",
+      "Banco reportado",
+      "Moneda",
+      "Rastreo",
+      "Concepto original",
+      "Fecha banco",
+      "Importe banco",
+      "Diferencia",
+      "Estatus",
+      "Observaciones",
+      "Evidencia"
+    ],
+    "referenceRows": 40,
+    "formulas": {
+      "M2": "IF(OR(L2=\"\",E2=\"\"),\"\",ROUND(L2-E2,2))"
+    },
+    "manualColumns": [
+      "K",
+      "L",
+      "N",
+      "O"
+    ]
+  },
+  "Aclaraciones": {
+    "headers": [
+      "Folio",
+      "Operación / movimiento",
+      "Referencia / factura",
+      "Motivo",
+      "Importe / diferencia",
+      "Estatus",
+      "Fecha solicitud",
+      "Respuesta cliente",
+      "Fecha resolución",
+      "Observaciones",
+      "Evidencia"
+    ],
+    "referenceRows": 11,
+    "formulas": {},
+    "manualColumns": [
+      "F",
+      "G",
+      "H",
+      "I",
+      "J"
+    ]
+  }
+}

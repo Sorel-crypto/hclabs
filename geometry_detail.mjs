@@ -14,7 +14,7 @@ export function geometryDetail(rows){
  const prefix=monetaryLine.slice(0,matches[0].index).trim();
  if(!prefix){if(marken&&amounts.length===3)total=amounts[2];continue;}
  if(marken&&section==='servicios'&&amounts.length!==3&&!(amounts.length===2&&/\$\s*-\s*\$/.test(line)))continue;
- out.push({importe:amounts.at(-1),concepto:prefix,proveedor:null,referencia:null,evidencia:line,y:r.y,estado:'candidato_geometrico_no_verificado'});
+ out.push({importe:amounts.at(-1),concepto:prefix,proveedor:null,referencia:null,evidencia:line,pagina:r.pagina??null,y:r.y,estado:'candidato_geometrico_no_verificado'});
  }
  return {conceptos:out,total};
 }

@@ -1,0 +1,9 @@
+// Indicadores derivados del expediente, sin cifras fijas del lote de prueba.
+export function hojaResumen(r){
+ const ops=r?.consolidacion?.operaciones;if(!Array.isArray(ops))throw Error('Expediente sin consolidación');
+ const h=r.historicoPendiente?null:r.historico;
+ const n=ops.length, f=h?.operaciones?.filter(x=>x.cobranza?.fechaCobro).length??0,q=h?.quick?.movements?.length??0;
+ const end=Math.max(2,n+1), qe=Math.max(2,q+1), c="'Conciliación'!";
+ const F=(formula,cached)=>({formula,cached});
+ return {name:'Resumen',rows:[['HC Labs | Papel de trabajo'],['Indicador','Resultado'],[],['Operaciones',F(`COUNTA(${c}T2:T${end})`,n)],['Con fecha de cobro reportada',F(`COUNT(${c}F2:F${end})`,f)],['Sin fecha de cobro localizada',F('B4-B5',n-f)],['Avance rastreo histórico',F('IFERROR(B5/B4,0)',n?f/n:0)],['Conciliadas manualmente',F(`COUNTIF(${c}R2:R${end},"Conciliado")`,0)],['Pendientes de revisión',F('B4-B8',n)],['Movimientos Quick',F(`COUNTA(Quick!A2:A${qe})`,q)],[],['Instrucciones de uso'],['1. Conciliación: filtra por empresa, cliente o estatus. Captura únicamente en verde.'],['2. Diferencia = importe bancario aplicado menos saldo PDF. Usa importes con signo compatible.'],['3. No dupliques anticipos ni depósitos agrupados: revisa Quick antes de aplicar importes.'],['4. Detalle: consulta conceptos mediante el folio operativo.'],['5. Aclaraciones: registra solicitudes, respuestas y resolución; los redondeos son informativos.'],['6. Fecha de cobro histórica no equivale a conciliación bancaria. Moneda Quick no verificada.'],['7. Fuente: expediente HC Labs; importes originales conservados.'],['8. Las celdas azules/grises son de consulta o cálculo; no modificar.'],['9. Rastreo histórico: distingue liquidación en parcialidades; días hasta último cobro reportado.'],[],['Estado histórico',h?'Procesado':r.historicoPendiente?'Pendiente de recalcular':'No cargado']]};
+}

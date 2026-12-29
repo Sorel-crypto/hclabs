@@ -1,5 +1,4 @@
-HC Labs V0.6.13 — cierre local fase 6
-Subir todos los archivos de este ZIP a la raíz del repositorio hclabs, reemplazando los existentes. No subir el checkpoint privado.
-GitHub Pages: https://sorel-crypto.github.io/hclabs/
-La interfaz aún requiere validación en navegador. OCR opcional; persistencia entre sesiones pendiente (fase 7).
-Quick aceptado provisionalmente. Fechas históricas reportadas, no conciliadas con bancos.
+HC Labs V0.9 Beta — independiente de Sentinel
+Subir los archivos del ZIP a la raíz de hclabs, reemplazando versiones anteriores. No subir datos de clientes.
+Procesar ZIP documental, cargar histórico opcional, descargar Excel operativo. Guardar expediente y respaldo local. OCR opcional; no repetir si no es necesario.
+Beta: validar en navegador exportación, persistencia y restauración. Fechas reportadas no son conciliación bancaria. Quick provisional. Las capturas manuales del Excel no se importan de vuelta.
