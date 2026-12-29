@@ -1,3 +1,4 @@
+import {finalizarConsolidacion} from './resumen_consolidacion.mjs';
 import {integrarPaginas} from './integrado.mjs';
 import {extraerBrowser} from './browser_extract.mjs';
 import {selector,evaluarOCR} from './ocr.mjs';
@@ -18,5 +19,5 @@ export async function inventario(files,JSZip,pdfjs,emit=()=>{}, opciones={}){
  }
  const extension=n=>n.split('/').pop().match(/\.([^./]+)$/)?.[1].toLowerCase()||'sin extensión';
  async function walk(bytes,prefix,depth){const zip=await JSZip.loadAsync(bytes);for(const entry of Object.values(zip.files)){if(entry.dir)continue;await visit(prefix+(entry.unsafeOriginalName||entry.name),extension(entry.name),entry._data.uncompressedSize??0,()=>entry.async('uint8array'),depth);}}
- for(const f of files){if(extension(f.name)==='zip'){r.contenedoresRaiz++;try{if(f.size>1024**3)throw Error('ZIP mayor a 1 GiB');await walk(await f.arrayBuffer(),f.name+'!/',0)}catch(e){if(String(e.message).includes('Límite global')||e.message==="Cancelado")throw e;error(f.name,e)}}else await visit(f.name,extension(f.name),f.size,async()=>new Uint8Array(await f.arrayBuffer()),0)}r.extracciones=integrarPaginas(r.extracciones);emit(r);return r;
+ for(const f of files){if(extension(f.name)==='zip'){r.contenedoresRaiz++;try{if(f.size>1024**3)throw Error('ZIP mayor a 1 GiB');await walk(await f.arrayBuffer(),f.name+'!/',0)}catch(e){if(String(e.message).includes('Límite global')||e.message==="Cancelado")throw e;error(f.name,e)}}else await visit(f.name,extension(f.name),f.size,async()=>new Uint8Array(await f.arrayBuffer()),0)}r.extracciones=integrarPaginas(r.extracciones);finalizarConsolidacion(r);emit(r);return r;
 }
